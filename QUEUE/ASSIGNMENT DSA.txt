@@ -1,0 +1,159 @@
+import java.util.Scanner;
+
+class CircularQueue {
+
+    int[] queue;
+    int front, rear, size, capacity;
+
+    CircularQueue(int capacity) {
+        this.capacity = capacity;
+        queue = new int[capacity];
+        front = 0;
+        rear = -1;
+        size = 0;
+    }
+
+    boolean isEmpty() {
+        return size == 0;
+    }
+
+    boolean isFull() {
+        return size == capacity;
+    }
+
+    boolean search(int value) {
+        for (int i = 0; i < size; i++) {
+            int index = (front + i) % capacity;
+
+            if (queue[index] == value) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void enqueue(int value) {
+
+        if (isFull()) {
+            System.out.println("Error: Queue is full!");
+            return;
+        }
+
+
+        if (search(value)) {
+            System.out.println("Duplicate value not allowed!");
+            return;
+        }
+
+        rear = (rear + 1) % capacity;
+        queue[rear] = value;
+        size++;
+
+        System.out.println(value + " inserted successfully.");
+    }
+
+
+    void dequeue() {
+
+        if (isEmpty()) {
+            System.out.println("Error: Queue is empty!");
+            return;
+        }
+
+        int removed = queue[front];
+
+        front = (front + 1) % capacity;
+        size--;
+
+        if (size == 0) {
+            front = 0;
+            rear = -1;
+        }
+
+        System.out.println("Removed element: " + removed);
+    }
+
+    void display() {
+
+        if (isEmpty()) {
+            System.out.println("Queue is empty!");
+            return;
+        }
+
+        System.out.println("Queue elements:");
+
+        for (int i = 0; i < size; i++) {
+            int index = (front + i) % capacity;
+            System.out.print(queue[index] + " ");
+        }
+
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter queue capacity: ");
+        int capacity = input.nextInt();
+
+        while (capacity <= 0) {
+            System.out.print("Enter a positive capacity: ");
+            capacity = input.nextInt();
+        }
+
+        CircularQueue cq = new CircularQueue(capacity);
+
+        int choice;
+
+        do {
+            System.out.println("\n===== CIRCULAR QUEUE MENU =====");
+            System.out.println("1. Insert (Enqueue)");
+            System.out.println("2. Delete (Dequeue)");
+            System.out.println("3. Display Queue");
+            System.out.println("4. Search Element");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = input.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter element: ");
+                    int value = input.nextInt();
+                    cq.enqueue(value);
+                    break;
+
+                case 2:
+                    cq.dequeue();
+                    break;
+
+                case 3:
+                    cq.display();
+                    break;
+
+                case 4:
+                    System.out.print("Enter element to search: ");
+                    int searchValue = input.nextInt();
+
+                    if (cq.search(searchValue)) {
+                        System.out.println("Element found!");
+                    } else {
+                        System.out.println("Element not found!");
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Program terminated.");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        input.close();
+    }
+}
